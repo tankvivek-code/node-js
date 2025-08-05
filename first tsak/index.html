@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind API Buttons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="text-center space-y-6">
+      <h1 class="text-2xl font-bold text-gray-800">🌐 API Caller</h1>
+
+      <div class="space-x-4">
+        <button
+          onclick="calluser()"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-lg shadow transition"
+        >
+          Call User
+        </button>
+
+        <button
+          onclick="calllang()"
+          class="bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow transition"
+        >
+          Call Languages
+        </button>
+
+        <div class="bg-white shadow p-4 rounded-lg">
+          <p class="text-lg font-medium text-gray-800">
+            ✅ Data loaded. Open your browser console (press <kbd>F12</kbd>) to
+            view the result.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+     
+      function calluser() {
+        fetch("http://localhost:8000/get-users")
+          .then((response) => response.json())
+          .then((data) => console.log("User Data:", data))
+          .catch((error) => console.error("Error fetching users:", error));
+      }
+
+      function calllang() {
+        fetch("http://localhost:8000/get-language")
+          .then((response) => response.json())
+          .then((data) => console.log("Language Data:", data))
+          .catch((error) => console.error("Error fetching languages:", error));
+      }
+    </script>
+  </body>
+</html>
